@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RGVGMFF2GY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-RGVGMFF2GY');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sport Energy | Kirish</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<div id="loadingOverlay"><div class="spinner"></div><div class="spinner-text">Yuklanmoqda...</div></div>
+
+<div class="login-container">
+    <form class="login-form" id="loginForm">
+        <a href="index.html" class="back-to-home">
+            <i class="fas fa-arrow-left"></i> Bosh sahifaga qaytish
+        </a>
+        
+        <div class="login-logo">
+            <i class="fas fa-bolt"></i>
+            <span>SPORT ENERGY</span>
+        </div>
+        
+        <h2>Xush Kelibsiz!</h2>
+        <p>Profilingizga kiring</p>
+        
+        <div id="errorMessage" class="error-message" style="display: none;">
+            <i class="fas fa-exclamation-circle"></i> <span id="errorText"></span>
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="loginEmail" placeholder="Email manzil" required>
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="loginPassword" placeholder="Parol" required>
+        </div>
+        
+        <button type="submit" class="login-btn">KIRISH</button>
+        
+        <div class="form-footer">
+            <a href="forgot-password.html">Parolni unutdingizmi?</a>
+            <span>Hisobingiz yo'qmi? <a href="register.html">Ro'yxatdan o'ting</a></span>
+        </div>
+    </form>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

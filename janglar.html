@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SPORT ENERGY - Kelgusi va o'tgan janglar. Boks, UFC, MMA janglari haqida ma'lumotlar.">
+    <title>SPORT ENERGY | Janglar</title>
+    <link rel="icon" type="image/png" href="rasm/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div id="loader" class="loader-wrapper">
+    <div class="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">SPORT ENERGY</div>
+    </div>
+</div>
+
+<header>
+    <div class="container navbar">
+        <div class="logo">
+            <img src="rasm/logo.png" alt="SPORT ENERGY Logo" class="logo-img">
+            SPORT ENERGY
+        </div>
+        <nav id="nav-menu">
+            <div class="close-btn">&times;</div>
+            <ul>
+                <li><a href="intervyu.html">INTERVYULAR</a></li>
+                <li><a href="news.html">YANGILIKLAR</a></li>
+                <li><a href="janglar.html" class="active">JANGLAR</a></li>
+                <li><a href="boks.html">BOKSCHILAR</a></li>
+                <li><a href="live.html">LIVE</a></li>
+            </ul>
+        </nav>
+        <div class="navbar-right">
+            <div class="weather-widget">
+                <i class="fas fa-cloud-sun"></i>
+                <select id="weatherCitySelect" class="weather-select">
+                    <option value="Toshkent">🌆 Toshkent</option>
+                    <option value="Samarqand">🏛 Samarqand</option>
+                    <option value="Buxoro">🕌 Buxoro</option>
+                    <option value="Andijon">🍎 Andijon</option>
+                    <option value="Namangan">🌸 Namangan</option>
+                    <option value="Fargona">🍇 Farg'ona</option>
+                    <option value="Qarshi">🐫 Qarshi</option>
+                    <option value="Termiz">🏜 Termiz</option>
+                    <option value="Navoiy">⛏ Navoiy</option>
+                    <option value="Jizzax">🌾 Jizzax</option>
+                    <option value="Nukus">🏝 Nukus</option>
+                    <option value="Urganch">🌴 Urganch</option>
+                </select>
+                <span id="weatherTemp">--°C</span>
+            </div>
+            <a href="login.html" class="nav-login-btn"><i class="fas fa-user"></i> Kirish</a>
+            <div class="lang-switcher">
+                <span class="lang-btn" data-lang="uz" onclick="changeLanguage('uz')">UZ</span>
+                <span class="lang-btn" data-lang="ru" onclick="changeLanguage('ru')">RU</span>
+                <span class="lang-btn" data-lang="en" onclick="changeLanguage('en')">EN</span>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+            <div class="burger" id="burger"><span></span><span></span><span></span></div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="breadcrumb">
+        <a href="index.html">Bosh sahifa</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Janglar</span>
+    </div>
+
+    <div class="page-header">
+        <h1>🏆 Kelgusi va O'tgan Janglar</h1>
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchFight" class="search-input" placeholder="Jang qidirish...">
+        </div>
+    </div>
+
+    <div id="fightsGrid" class="fights-grid">
+        <div class="empty-state">⏳ Janglar yuklanmoqda...</div>
+    </div>
+</div>
+
+<section class="newsletter-section">
+    <div class="container">
+        <div class="newsletter">
+            <h3>📧 Yangiliklardan xabardor bo'ling</h3>
+            <form id="newsletterForm" class="newsletter-form">
+                <input type="email" placeholder="Email manzilingiz" required>
+                <button type="submit" class="btn-primary">Obuna bo'lish</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer class="main-footer">
+    <div class="container footer-content">
+        <div class="footer-info">
+            <div class="footer-logo">🤼‍♂️ SPORT ENERGY</div>
+            <p class="footer-text">O'zbekiston va Markaziy Osiyo sport olamidagi eng so'nggi yangiliklar va eksklyuziv janglar portali.</p>
+        </div>
+        <div class="footer-social-wrapper">
+            <h4 class="social-title">BIZNI KUZATING</h4>
+            <div class="social-icons">
+                <a href="https://t.me/sportenergy_uz" class="social-link icon-tg" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+                <a href="https://instagram.com/sportenergy.uz" class="social-link icon-inst" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/khursanov" class="social-link icon-fb" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.youtube.com/@SportEnergy_uz" class="social-link icon-yt" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+        <div class="container bottom-flex">
+            <p>&copy; 2026 SPORT ENERGY. Barcha huquqlar himoyalangan.</p>
+            <div class="footer-legal">
+                <a href="privacy.html">Maxfiylik siyosati</a>
+                <a href="terms.html">Foydalanish shartlari</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div id="toast" class="toast"><i class="fas fa-check-circle"></i><span id="toastMessage"></span></div>
+<button id="backToTop" class="back-to-top-btn"><i class="fas fa-arrow-up"></i></button>
+
+<script src="js/script.js"></script>
+</body>
+</html>

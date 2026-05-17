@@ -1,0 +1,30 @@
+# SPORT ENERGY - Robots.txt
+# Barcha qidiruv robotlariga ruxsat
+
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /news.html
+Allow: /janglar.html
+Allow: /boks.html
+Allow: /intervyu.html
+Allow: /live.html
+Allow: /post.html
+Allow: /privacy.html
+Allow: /terms.html
+
+# Ruxsat YO'Q (Admin panel va xususiy sahifalar)
+Disallow: /admin.html
+Disallow: /admin/
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /css/
+Disallow: /js/
+Disallow: /rasm/
+
+# Sitemap manzili
+Sitemap: https://sportenergy.uz/sitemap.xml
+
+# Qidiruv robotlariga sozlamalar
+Crawl-delay: 1
+Host: sportenergy.uz

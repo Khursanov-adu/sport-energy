@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RGVGMFF2GY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-RGVGMFF2GY');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="rasm/favicon.png">
+    <meta name="description" content="SPORT ENERGY - Foydalanish shartlari">
+    <title>SPORT ENERGY - Foydalanish shartlari</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div id="loader" class="loader-wrapper">
+    <div class="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">SPORT ENERGY</div>
+    </div>
+</div>
+
+<header>
+    <div class="container navbar">
+        <div class="logo">
+            <img src="rasm/logo.png" alt="SPORT ENERGY Logo" class="logo-img" onerror="this.src='https://placehold.co/35x35/e31e24/white?text=SE'">
+            SPORT ENERGY
+        </div>
+        <nav id="nav-menu">
+            <div class="close-btn">&times;</div>
+            <ul>
+                <li><a href="index.html" data-key="nav_home">BOSH SAHIFA</a></li>
+                <li><a href="news.html" data-key="nav_news">YANGILIKLAR</a></li>
+                <li><a href="janglar.html" data-key="nav_fights">JANGLAR</a></li>
+                <li><a href="boks.html" data-key="nav_boxers">BOKSCHILAR</a></li>
+                <li><a href="live.html" data-key="nav_LIVE">JONLI EFIR</a></li>
+            </ul>
+        </nav>
+        <div class="navbar-right">
+            <a href="login.html" class="nav-login-btn"><i class="fas fa-user"></i> <span data-key="nav_login">Kirish</span></a>
+            <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+            <div class="lang-switcher">
+                <span class="lang-btn" data-lang="uz" onclick="changeLanguage('uz')">UZ</span>
+                <span class="lang-btn" data-lang="ru" onclick="changeLanguage('ru')">RU</span>
+                <span class="lang-btn" data-lang="en" onclick="changeLanguage('en')">EN</span>
+            </div>
+            <div class="burger" id="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="legal-container">
+        <div class="back-button-wrapper">
+            <button onclick="goBack()" class="back-button">
+                <i class="fas fa-arrow-left"></i> Orqaga
+            </button>
+        </div>
+        
+        <div class="legal-card">
+            <div class="legal-header">
+                <i class="fas fa-file-contract"></i>
+                <h1>Foydalanish shartlari</h1>
+                <p>Oxirgi yangilanish: 2026-yil 1-yanvar</p>
+            </div>
+            
+            <div class="legal-content">
+                <div class="legal-section">
+                    <h2><i class="fas fa-check-circle"></i> 1. Shartlarni qabul qilish</h2>
+                    <p>SPORT ENERGY veb-saytidan (keyingi o'rinlarda "Sayt" deb yuritiladi) foydalanish orqali siz ushbu Foydalanish shartlariga to'liq rozilik bildirasiz. Agar ushbu shartlar bilan rozi bo'lmasangiz, iltimos, saytdan foydalanmang.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-user-check"></i> 2. Foydalanuvchi majburiyatlari</h2>
+                    <p><strong>Saytdan foydalanganda siz quyidagilarga rozi bo'lasiz:</strong></p>
+                    <ul>
+                        <li><i class="fas fa-gavel"></i> Barcha amaldagi qonunlarga rioya qilish</li>
+                        <li><i class="fas fa-ban"></i> Saytning normal ishlashiga xalaqit bermaslik</li>
+                        <li><i class="fas fa-user-secret"></i> Boshqa foydalanuvchilarning huquqlarini hurmat qilish</li>
+                        <li><i class="fas fa-copyright"></i> Mualliflik huquqlarini buzmaslik</li>
+                        <li><i class="fas fa-comment-slash"></i> Nopok, haqoratli yoki noqonuniy kontent joylamaslik</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-copyright"></i> 3. Intellektual mulk huquqlari</h2>
+                    <p>Saytdagi barcha kontent (matnlar, rasmlar, videolar, logotiplar, dizayn elementlari) SPORT ENERGY yoki litsenziarlarga tegishli bo'lib, mualliflik huquqi bilan himoyalangan. Sayt kontentidan ruxsatsiz nusxa olish, tarqatish yoki tijorat maqsadlarida foydalanish taqiqlanadi.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-comment-dots"></i> 4. Foydalanuvchi kontenti</h2>
+                    <p>Saytda sharh, izoh yoki boshqa kontent joylashtirish orqali siz SPORT ENERGYga ushbu kontentdan saytda foydalanish, nusxalash, tarqatish va namoyish qilish uchun cheklanmagan litsenziya berasiz. Siz joylashtirgan kontent qonuniy va boshqalarning huquqlarini buzmasligi kerak.</p>
+                    <p><strong>Quyidagi turdagi kontentlar taqiqlanadi:</strong></p>
+                    <ul>
+                        <li><i class="fas fa-skull-crossbones"></i> Zo'ravonlik yoki nafrat uyg'otuvchi materiallar</li>
+                        <li><i class="fas fa-user-minus"></i> Shaxsiy hujumlar yoki haqoratlar</li>
+                        <li><i class="fas fa-ad"></i> Ruxsatsiz reklama yoki spam</li>
+                        <li><i class="fas fa-balance-scale"></i> Noqonuniy faoliyatni targ'ib qiluvchi materiallar</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-shield-virus"></i> 5. Hisob xavfsizligi</h2>
+                    <p>Agar siz saytda hisob yaratsangiz, hisobingiz parolini maxfiy saqlash va hisobingiz orqali amalga oshirilgan barcha harakatlar uchun javobgarlik sizga tegishli. Hisobingiz ruxsatsiz ishlatilganligini aniqlasangiz, darhol bizga xabar bering.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-exclamation-triangle"></i> 6. Javobgarlikni cheklash</h2>
+                    <p>SPORT ENERGY saytdagi kontentning to'liqligi, aniqligi yoki ishonchliligi uchun hech qanday kafolat bermaydi. Saytdan foydalanish sizning shaxsiy javobgarligingiz ostida amalga oshiriladi. Saytdan foydalanish natijasida yuzaga kelgan har qanday zarar uchun biz javobgar emasmiz.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-link"></i> 7. Uchinchi tomon havolalari</h2>
+                    <p>Saytimizda uchinchi tomon veb-saytlariga havolalar bo'lishi mumkin. Biz ushbu saytlarning kontenti yoki maxfiylik amaliyotlari uchun javobgar emasmiz. Uchinchi tomon saytlariga havolalar faqat qulaylik uchun taqdim etiladi.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-ban"></i> 8. Saytdan foydalanishni to'xtatish</h2>
+                    <p>SPORT ENERGY o'z ixtiyoriga ko'ra, hech qanday ogohlantirishsiz, ushbu Shartlarni buzgan foydalanuvchilarning saytga kirishini to'xtatish yoki ularning hisoblarini bloklash huquqini o'zida saqlaydi.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-edit"></i> 9. Shartlarni o'zgartirish</h2>
+                    <p>Biz ushbu Foydalanish shartlarini istalgan vaqtda o'zgartirish huquqini saqlaymiz. O'zgartirishlar saytda e'lon qilingan kundan boshlab kuchga kiradi. Saytdan foydalanishni davom ettirish o'zgartirilgan shartlarni qabul qilganingizni anglatadi.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-gavel"></i> 10. Qonun va yurisdiksiya</h2>
+                    <p>Ushbu Shartlar O'zbekiston Respublikasi qonunlariga muvofiq tartibga solinadi va izohlanadi. Ushbu Shartlardan kelib chiqadigan har qanday nizolar O'zbekiston sudlarida hal qilinadi.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-envelope"></i> 11. Bog'lanish</h2>
+                    <p>Agar ushbu Foydalanish shartlari haqida savollaringiz bo'lsa, biz bilan bog'lanishingiz mumkin:</p>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> Email: <a href="mailto:info@sportenergy.uz">info@sportenergy.uz</a></p>
+                        <p><i class="fab fa-telegram"></i> Telegram: <a href="https://t.me/sport_energy_admin">@sportenergy_uz</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="main-footer">
+    <div class="container footer-content">
+        <div class="footer-info">
+            <div class="footer-logo">🤼‍♂️ SPORT ENERGY</div>
+            <p class="footer-text" data-key="footer_desc">O'zbekiston va Markaziy Osiyo sport olamidagi eng so'nggi yangiliklar va eksklyuziv janglar portali.</p>
+        </div>
+        <div class="footer-social-wrapper">
+            <h4 class="social-title" data-key="footer_social">BIZNI KUZATING</h4>
+            <div class="social-icons">
+                <a href="https://t.me/sportenergy_uz" class="social-link icon-tg" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://instagram.com/sportenergy.uz" class="social-link icon-inst" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link icon-fb" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link icon-yt" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container bottom-flex">
+            <p>&copy; 2026 SPORT ENERGY. Barcha huquqlar himoyalangan.</p>
+            <div class="footer-legal">
+                <a href="privacy.html">Maxfiylik siyosati</a>
+                <a href="terms.html">Foydalanish shartlari</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script>
+    function goBack() {
+        if (document.referrer && document.referrer !== "") {
+            window.history.back();
+        } else {
+            window.location.href = 'index.html';
+        }
+    }
+    
+    window.addEventListener('load', () => {
+        const loader = document.getElementById('loader');
+        if (loader) {
+            setTimeout(() => loader.classList.add('hide'), 500);
+        }
+    });
+</script>
+
+<style>
+    .legal-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+    
+    .legal-card {
+        background: var(--bg-card);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+    }
+    
+    .legal-header {
+        background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+        padding: 40px;
+        text-align: center;
+        color: white;
+    }
+    
+    .legal-header i {
+        font-size: 60px;
+        margin-bottom: 20px;
+    }
+    
+    .legal-header h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+    
+    .legal-header p {
+        opacity: 0.9;
+        font-size: 14px;
+    }
+    
+    .legal-content {
+        padding: 40px;
+    }
+    
+    .legal-section {
+        margin-bottom: 35px;
+        padding-bottom: 25px;
+        border-bottom: 1px solid var(--border);
+    }
+    
+    .legal-section:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    
+    .legal-section h2 {
+        font-size: 22px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .legal-section h2 i {
+        font-size: 20px;
+    }
+    
+    .legal-section p {
+        line-height: 1.8;
+        color: var(--text-secondary);
+        margin-bottom: 15px;
+    }
+    
+    .legal-section ul {
+        list-style: none;
+        padding-left: 0;
+    }
+    
+    .legal-section ul li {
+        padding: 8px 0;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .legal-section ul li i {
+        width: 25px;
+        color: var(--accent);
+    }
+    
+    .contact-info {
+        background: var(--bg-primary);
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 15px;
+    }
+    
+    .contact-info p {
+        margin-bottom: 10px;
+    }
+    
+    .contact-info a {
+        color: var(--accent);
+        text-decoration: none;
+    }
+    
+    .contact-info a:hover {
+        text-decoration: underline;
+    }
+    
+    .back-button-wrapper {
+        margin-bottom: 20px;
+    }
+    
+    .back-button {
+        background: var(--accent);
+        border: none;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+    }
+    
+    .back-button:hover {
+        background: var(--accent-hover);
+        transform: translateX(-5px);
+    }
+    
+    @media (max-width: 768px) {
+        .legal-header {
+            padding: 30px 20px;
+        }
+        .legal-header h1 {
+            font-size: 24px;
+        }
+        .legal-content {
+            padding: 25px;
+        }
+        .legal-section h2 {
+            font-size: 18px;
+        }
+    }
+</style>
+</body>
+</html>

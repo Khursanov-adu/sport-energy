@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportEnergy Admin Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- LOGIN SECTION -->
+<div id="loginSection">
+    <div class="login-container">
+        <div class="login-header">
+            <div class="login-logo">
+                <i class="fas fa-bolt"></i>
+                <span>SPORT ENERGY</span>
+            </div>
+            <h1>Admin Panel</h1>
+            <p>Saytni boshqarish uchun kiring</p>
+        </div>
+        <form id="loginForm">
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="loginUsername" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+            </div>
+            <button type="submit" class="login-btn">Kirish <i class="fas fa-arrow-right"></i></button>
+        </form>
+        <p id="loginError"></p>
+        <div class="login-footer">
+            <p>© 2025 SPORT ENERGY - Barcha huquqlar himoyalangan</p>
+        </div>
+    </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminContent">
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="page-title" id="pageTitle">Dashboard</div>
+        </div>
+        <div class="top-bar-right">
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Global qidiruv...">
+                <div id="searchResults" class="search-results"></div>
+            </div>
+            <div class="admin-info">
+                <i class="fas fa-user-circle"></i>
+                <span id="adminName">Admin</span>
+                <span id="currentTime" class="current-time"></span>
+                <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-bolt"></i>
+                    <span>Sport<span>Energy</span></span>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li data-section="dashboard" class="active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li data-section="posts">
+                    <i class="fas fa-newspaper"></i>
+                    <span>Yangiliklar</span>
+                    <span class="badge" id="postsBadge">0</span>
+                </li>
+                <li data-section="categories">
+                    <i class="fas fa-tags"></i>
+                    <span>Kategoriyalar</span>
+                </li>
+                <li data-section="media">
+                    <i class="fas fa-images"></i>
+                    <span>Media</span>
+                </li>
+                <li data-section="matches">
+                    <i class="fas fa-trophy"></i>
+                    <span>Janglar</span>
+                </li>
+                <li data-section="players">
+                    <i class="fas fa-user-fighter"></i>
+                    <span>Jangchilar</span>
+                </li>
+                <li data-section="comments">
+                    <i class="fas fa-comments"></i>
+                    <span>Izohlar</span>
+                    <span class="badge" id="commentsBadge">0</span>
+                </li>
+                <li data-section="users">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Foydalanuvchilar</span>
+                </li>
+                <li data-section="backup">
+                    <i class="fas fa-database"></i>
+                    <span>Backup</span>
+                </li>
+                <li data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Sozlamalar</span>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- DASHBOARD SECTION -->
+            <div class="section" id="dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-newspaper"></i></div>
+                        <div class="stat-info">
+                            <h3>Jami Postlar</h3>
+                            <p id="totalPosts">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-images"></i></div>
+                        <div class="stat-info">
+                            <h3>Media Fayllar</h3>
+                            <p id="totalMedia">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-comments"></i></div>
+                        <div class="stat-info">
+                            <h3>Izohlar</h3>
+                            <p id="totalCommentsStat">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3>Foydalanuvchilar</h3>
+                            <p id="totalUsersStat">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>📊 Oxirgi 7 kunlik statistika</h3>
+                    <canvas id="dashboardChart"></canvas>
+                </div>
+                
+                <div class="activity-log">
+                    <h3><i class="fas fa-history"></i> So'nggi harakatlar</h3>
+                    <div id="activityList" class="activity-list"></div>
+                </div>
+            </div>
+
+            <!-- POSTS SECTION -->
+            <div class="section" id="posts" style="display:none">
+                <div class="section-header">
+                    <h2><i class="fas fa-plus-circle"></i> Yangi Post Qo'shish</h2>
+                </div>
+                <div class="form-card">
+                    <form id="postForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-heading"></i> Sarlavha</label>
+                                <input type="text" id="postTitle" placeholder="Post sarlavhasi..." required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-tag"></i> Kategoriya</label>
+                                <select id="postCategory" required>
+                                    <option value="">Kategoriya tanlang</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-image"></i> Media turi</label>
+                                <select id="postMediaType">
+                                    <option value="image">🖼 Rasm (URL)</option>
+                                    <option value="video">📹 Video (YouTube)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-link"></i> Media URL</label>
+                                <input type="url" id="postMediaUrl" placeholder="https://...">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-align-left"></i> Matn</label>
+                            <textarea id="postContent" rows="5" placeholder="Post matni..." required></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Saqlash</button>
+                            <button type="reset" class="btn-secondary"><i class="fas fa-undo"></i> Tozalash</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="section-header">
+                    <h2><i class="fas fa-list"></i> Barcha Postlar</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchPost" placeholder="Post qidirish...">
+                    </div>
+                </div>
+                <div id="postsList" class="posts-list"></div>
+            </div>
+
+            <!-- CATEGORIES SECTION -->
+            <div class="section" id="categories" style="display:none">
+                <div class="section-header">
+                    <h2><i class="fas fa-plus-circle"></i> Yangi Kategoriya</h2>
+                </div>
+                <div class="form-card">
+                    <form id="categoryForm">
+                        <div class="form-row">
+                            <div class="form-group" style="flex:1">
+                                <input type="text" id="categoryName" placeholder="Kategoriya nomi (masalan: UFC, MMA, Boks)">
+                            </div>
+                            <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> Qo'shish</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="section-header">
+                    <h2><i class="fas fa-list"></i> Mavjud Kategoriyalar</h2>
+                </div>
+                <div id="categoriesList" class="categories-list"></div>
+            </div>
+
+            <!-- MEDIA SECTION -->
+            <div class="section" id="media" style="display:none">
+                <div class="section-header">
+                    <h2><i class="fas fa-upload"></i> Media Yuklash</h2>
+                    <button id="exportMediaBtn" class="btn-secondary"><i class="fas fa-download"></i> Eksport</button>
+                </div>
+                <div class="upload-zone" id="mediaDropZone">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Rasm yoki videoni shu yerga tashlang yoki bosing</p>
+                    <small>JPG, PNG, GIF, MP4 formatlari (max 20MB)</small>
+                    <input type="file" id="mediaInput" accept="image/*,video/*" multiple style="display:none">
+                </div>
+                <div id="mediaPreview" class="media-grid"></div>
+            </div>
+
+            <!-- MATCHES SECTION -->
+            <div class="section" id="matches" style="display:none">
+                <div class="section-header">
+                    <h2><i class="fas fa-plus-circle"></i> Yangi Jang Qo'shish</h2>
+                </div>
+                <div class="form-card">
+                    <form id="matchForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>1-jangchi</label>
+                                <input type="text" id="matchTeam1" placeholder="Masalan: Makhachev" required>
+                            </div>
+                            <div class="form-group">
+                                <label>2-jangchi</label>
+                                <input type="text" id="matchTeam2" placeholder="Masalan: Tsarukyan" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Turnir</label>
+                                <input type="text" id="matchLeague" placeholder="Masalan: UFC 312" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Sana</label>
+                                <input type="date" id="matchDate" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Saqlash</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Kelgusi Janglar</h2>
+                    <button id="exportMatchesBtn" class="btn-secondary"><i class="fas fa-download"></i> Eksport</button>
+                </div>
+                <div id="matchesList" class="matches-list"></div>
+            </div>
+
+            <!-- PLAYERS SECTION -->
+            <div class="section" id="players" style="display:none">
+                <div class="section-header">
+                    <h2><i class="fas fa-plus-circle"></i> Yangi Jangchi Qo'shish</h2>
+                </div>
+                <div class="form-card">
+                    <form id="playerForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Ismi</label>
+                                <input type="text" id="playerName" placeholder="Jangchi ismi" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Jamoa/Klub</label>
+                                <input type="text" id="playerTeam" placeholder="Jamoa nomi" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Pozitsiyasi</label>
+                                <input type="text" id="playerPosition" placeholder="Masalan: Yarim og'ir vazn">
+                            </div>
+                            <div class="form-group">
+                                <label>Statistika</label>
+                                <input type="text" id="playerStats" placeholder="Masalan: 15-2-0">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Saqlash</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="section-header">
+                    <h2><i class="fas fa-user-fighter"></i> Jangchilar</h2>
+                </div>
+                <div id="playersList" class="players-list"></div>
+            </div>
+
+            <!-- COMMENTS SECTION -->
+            <div class="section" id="comments" style="display:none">
+                <div class="section-header">
+                    <h2><i class="fas fa-comments"></i> Izohlar</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchComment" placeholder="Izoh qidirish...">
+                    </div>
+                </div>
+                <div id="commentsList" class="comments-list"></div>
+            </div>
+
+            <!-- USERS SECTION -->
+            <div class="section" id="users" style="display:none">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> Foydalanuvchilar</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchUser" placeholder="Foydalanuvchi qidirish...">
+                    </div>
+                </div>
+                <div id="usersList" class="users-list"></div>
+            </div>
+
+            <!-- BACKUP SECTION -->
+            <div class="section" id="backup" style="display:none">
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-database"></i> Ma'lumotlarni zaxiralash</h3>
+                        <p>Barcha ma'lumotlarni JSON formatida yuklab oling</p>
+                        <button id="backupAllData" class="btn-primary"><i class="fas fa-download"></i> Zaxira olish</button>
+                    </div>
+                    <div class="settings-card danger-card">
+                        <h3><i class="fas fa-trash-alt"></i> To'liq tozalash</h3>
+                        <p>Barcha ma'lumotlarni o'chirish (qaytarilmaydi!)</p>
+                        <button id="clearAllData" class="btn-danger"><i class="fas fa-radiation"></i> Hammasini o'chirish</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SETTINGS SECTION -->
+            <div class="section" id="settings" style="display:none">
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-globe"></i> Umumiy sozlamalar</h3>
+                        <form id="generalSettings">
+                            <div class="form-group">
+                                <label>Sayt nomi</label>
+                                <input type="text" id="siteName" value="SPORT ENERGY">
+                            </div>
+                            <div class="form-group">
+                                <label>Sayt tavsifi</label>
+                                <textarea id="siteDescription" rows="3">O'zbekiston va Markaziy Osiyo sport olamidagi eng so'nggi yangiliklar</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Kontakt email</label>
+                                <input type="email" id="contactEmail" value="info@sportenergy.uz">
+                            </div>
+                            <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Saqlash</button>
+                        </form>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <h3><i class="fas fa-share-alt"></i> Ijtimoiy tarmoqlar</h3>
+                        <form id="socialSettings">
+                            <div class="form-group">
+                                <label>Telegram</label>
+                                <input type="url" id="telegramUrl" value="https://t.me/sportenergy_uz">
+                            </div>
+                            <div class="form-group">
+                                <label>Instagram</label>
+                                <input type="url" id="instagramUrl" value="https://instagram.com/sportenergy.uz">
+                            </div>
+                            <div class="form-group">
+                                <label>YouTube</label>
+                                <input type="url" id="youtubeUrl" value="https://youtube.com/@sportenergy">
+                            </div>
+                            <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Saqlash</button>
+                        </form>
+                    </div>
+                    
+                    <div class="settings-card danger-card">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Xavfli amallar</h3>
+                        <p>Bu amallar qaytarilmaydi!</p>
+                        <div class="danger-buttons">
+                            <button id="clearAllPosts" class="btn-warning"><i class="fas fa-trash"></i> Barcha postlar</button>
+                            <button id="resetAllSettings" class="btn-danger"><i class="fas fa-undo"></i> Sozlamalarni tiklash</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="../js/admin.js"></script>
+</body>
+</html>

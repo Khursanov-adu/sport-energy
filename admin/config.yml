@@ -1,0 +1,68 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Media fayllar saqlanadigan joy
+media_folder: "rasm/uploads"
+public_folder: "/rasm/uploads"
+
+# Sayt sozlamalari
+site_url: https://sport-energy.netlify.app
+display_url: https://sport-energy.netlify.app
+
+# Collection'lar (ma'lumot turlari)
+collections:
+  # YANGILIKLAR
+  - name: "posts"
+    label: "Yangiliklar"
+    folder: "_posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Sarlavha", name: "title", widget: "string" }
+      - { label: "Sana", name: "date", widget: "datetime" }
+      - { label: "Kategoriya", name: "category", widget: "select", options: ["UFC", "MMA", "Boks", "Intervyu", "LIVE"] }
+      - { label: "Rasm", name: "image", widget: "image", required: false }
+      - { label: "Video URL", name: "videoUrl", widget: "string", required: false }
+      - { label: "Matn", name: "body", widget: "markdown" }
+      - { label: "Ko'rishlar soni", name: "views", widget: "number", default: 0, required: false }
+
+  # BOKSCHILAR
+  - name: "players"
+    label: "Bokschilar"
+    folder: "_data/players"
+    create: true
+    slug: "{{name}}"
+    fields:
+      - { label: "Ismi", name: "name", widget: "string" }
+      - { label: "Jamoa", name: "team", widget: "string" }
+      - { label: "Pozitsiya", name: "position", widget: "string" }
+      - { label: "Statistika", name: "stats", widget: "string", pattern: ['^[0-9]+-[0-9]+(-[0-9]+)?$', 'Masalan: 12-0 yoki 15-2-0'] }
+      - { label: "Rasm", name: "image", widget: "image", required: false }
+
+  # JANGLAR
+  - name: "matches"
+    label: "Janglar"
+    folder: "_data/matches"
+    create: true
+    fields:
+      - { label: "1-jangchi", name: "team1", widget: "string" }
+      - { label: "2-jangchi", name: "team2", widget: "string" }
+      - { label: "Turnir", name: "league", widget: "string" }
+      - { label: "Sana", name: "date", widget: "date" }
+      - { label: "Vaqt", name: "time", widget: "string", required: false }
+
+  # SOZLAMALAR
+  - name: "settings"
+    label: "Sayt sozlamalari"
+    files:
+      - name: "general"
+        label: "Umumiy sozlamalar"
+        file: "_data/settings.json"
+        fields:
+          - { label: "Sayt nomi", name: "siteName", widget: "string" }
+          - { label: "Sayt tavsifi", name: "siteDescription", widget: "text" }
+          - { label: "Kontakt email", name: "contactEmail", widget: "string" }
+          - { label: "Telegram", name: "telegramUrl", widget: "string" }
+          - { label: "Instagram", name: "instagramUrl", widget: "string" }
+          - { label: "YouTube", name: "youtubeUrl", widget: "string" }

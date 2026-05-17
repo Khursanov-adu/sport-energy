@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RGVGMFF2GY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-RGVGMFF2GY');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="rasm/favicon.png">
+    <meta name="description" content="SPORT ENERGY - Maxfiylik siyosati">
+    <title>SPORT ENERGY - Maxfiylik siyosati</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div id="loader" class="loader-wrapper">
+    <div class="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">SPORT ENERGY</div>
+    </div>
+</div>
+
+<header>
+    <div class="container navbar">
+        <div class="logo">
+            <img src="rasm/logo.png" alt="SPORT ENERGY Logo" class="logo-img" onerror="this.src='https://placehold.co/35x35/e31e24/white?text=SE'">
+            SPORT ENERGY
+        </div>
+        <nav id="nav-menu">
+            <div class="close-btn">&times;</div>
+            <ul>
+                <li><a href="index.html" data-key="nav_home">BOSH SAHIFA</a></li>
+                <li><a href="news.html" data-key="nav_news">YANGILIKLAR</a></li>
+                <li><a href="janglar.html" data-key="nav_fights">JANGLAR</a></li>
+                <li><a href="boks.html" data-key="nav_boxers">BOKSCHILAR</a></li>
+                <li><a href="live.html" data-key="nav_LIVE">JONLI EFIR</a></li>
+            </ul>
+        </nav>
+        <div class="navbar-right">
+            <a href="login.html" class="nav-login-btn"><i class="fas fa-user"></i> <span data-key="nav_login">Kirish</span></a>
+            <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+            <div class="lang-switcher">
+                <span class="lang-btn" data-lang="uz" onclick="changeLanguage('uz')">UZ</span>
+                <span class="lang-btn" data-lang="ru" onclick="changeLanguage('ru')">RU</span>
+                <span class="lang-btn" data-lang="en" onclick="changeLanguage('en')">EN</span>
+            </div>
+            <div class="burger" id="burger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="legal-container">
+        <div class="back-button-wrapper">
+            <button onclick="goBack()" class="back-button">
+                <i class="fas fa-arrow-left"></i> Orqaga
+            </button>
+        </div>
+        
+        <div class="legal-card">
+            <div class="legal-header">
+                <i class="fas fa-shield-alt"></i>
+                <h1>Maxfiylik siyosati</h1>
+                <p>Oxirgi yangilanish: 2026-yil 1-yanvar</p>
+            </div>
+            
+            <div class="legal-content">
+                <div class="legal-section">
+                    <h2><i class="fas fa-info-circle"></i> 1. Umumiy ma'lumot</h2>
+                    <p>SPORT ENERGY (keyingi o'rinlarda "Sayt" deb yuritiladi) foydalanuvchilarning shaxsiy ma'lumotlarini himoya qilishga alohida e'tibor beradi. Ushbu Maxfiylik siyosati sizning ma'lumotlaringiz qanday to'planishi, ishlatilishi va himoya qilinishini belgilaydi.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-database"></i> 2. Qanday ma'lumotlarni yig'amiz?</h2>
+                    <p><strong>Biz quyidagi ma'lumotlarni to'plashimiz mumkin:</strong></p>
+                    <ul>
+                        <li><i class="fas fa-user"></i> Ism va foydalanuvchi nomi</li>
+                        <li><i class="fas fa-envelope"></i> Elektron pochta manzili</li>
+                        <li><i class="fas fa-comment"></i> Sharh va izohlaringiz</li>
+                        <li><i class="fas fa-chart-line"></i> Saytdagi faolligingiz (ko'rishlar, like'lar)</li>
+                        <li><i class="fas fa-globe"></i> IP manzilingiz va brauzer ma'lumotlari</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-cogs"></i> 3. Ma'lumotlardan qanday foydalanamiz?</h2>
+                    <p>Yig'ilgan ma'lumotlar quyidagi maqsadlarda ishlatiladi:</p>
+                    <ul>
+                        <li><i class="fas fa-newspaper"></i> Sizga mos kontentni taqdim etish</li>
+                        <li><i class="fas fa-chart-bar"></i> Sayt statistikasini yuritish</li>
+                        <li><i class="fas fa-envelope-open-text"></i> Yangiliklar va e'lonlarni yuborish</li>
+                        <li><i class="fas fa-bug"></i> Sayt xavfsizligini ta'minlash</li>
+                        <li><i class="fas fa-tachometer-alt"></i> Sayt tajribasini yaxshilash</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-cookie-bite"></i> 4. Cookie (Kuki) fayllari</h2>
+                    <p>Saytimiz sizning tajribangizni yaxshilash uchun cookie fayllaridan foydalanadi. Cookie fayllari sizning sozlamalaringizni eslab qolish va saytni shaxsiylashtirishga yordam beradi. Siz brauzer sozlamalarida cookie fayllarini o'chirib qo'yishingiz mumkin, ammo bu holda ba'zi funksiyalar to'g'ri ishlamasligi mumkin.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-share-alt"></i> 5. Ma'lumotlarni uchinchi shaxslarga uzatish</h2>
+                    <p>Biz sizning shaxsiy ma'lumotlaringizni sizning ruxsatingizsiz uchinchi shaxslarga sotmaymiz, ijaraga bermaymiz yoki almashmaymiz. Faqat quyidagi hollarda ma'lumotlar uzatilishi mumkin:</p>
+                    <ul>
+                        <li>Qonun talabiga binoan</li>
+                        <li>Sayt xavfsizligini ta'minlash uchun</li>
+                        <li>Sizning roziligingiz bilan</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-lock"></i> 6. Ma'lumotlar xavfsizligi</h2>
+                    <p>Biz sizning ma'lumotlaringizni ruxsatsiz kirish, o'zgartirish, oshkor qilish yoki yo'q qilishdan himoya qilish uchun tegishli texnik va tashkiliy choralarni qo'llaymiz. Barcha ma'lumotlar shifrlangan holda saqlanadi.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-child"></i> 7. Bolalar maxfiyligi</h2>
+                    <p>Saytimiz 13 yoshdan kichik bolalardan ataylab ma'lumot yig'maydi. Agar siz 13 yoshdan kichik bo'lsangiz, iltimos, ota-onangizning ruxsatisiz shaxsiy ma'lumotlaringizni yubormang.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-edit"></i> 8. O'zgartirishlar</h2>
+                    <p>Ushbu Maxfiylik siyosati vaqti-vaqti bilan yangilanishi mumkin. Har qanday o'zgarishlar ushbu sahifada e'lon qilinadi. Muhim o'zgarishlar bo'lsa, sizni elektron pochta orqali xabardor qilamiz.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2><i class="fas fa-envelope"></i> 9. Bog'lanish</h2>
+                    <p>Agar ushbu Maxfiylik siyosati haqida savollaringiz bo'lsa, biz bilan bog'lanishingiz mumkin:</p>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> Email: <a href="mailto:info@sportenergy.uz">info@sportenergy.uz</a></p>
+                        <p><i class="fab fa-telegram"></i> Telegram: <a href="https://t.me/sport_energy_admin">@sportenergy_uz</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="main-footer">
+    <div class="container footer-content">
+        <div class="footer-info">
+            <div class="footer-logo">🤼‍♂️ SPORT ENERGY</div>
+            <p class="footer-text" data-key="footer_desc">O'zbekiston va Markaziy Osiyo sport olamidagi eng so'nggi yangiliklar va eksklyuziv janglar portali.</p>
+        </div>
+        <div class="footer-social-wrapper">
+            <h4 class="social-title" data-key="footer_social">BIZNI KUZATING</h4>
+            <div class="social-icons">
+                <a href="https://t.me/sportenergy_uz" class="social-link icon-tg" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://instagram.com/sportenergy.uz" class="social-link icon-inst" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link icon-fb" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link icon-yt" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container bottom-flex">
+            <p>&copy; 2026 SPORT ENERGY. Barcha huquqlar himoyalangan.</p>
+            <div class="footer-legal">
+                <a href="privacy.html">Maxfiylik siyosati</a>
+                <a href="terms.html">Foydalanish shartlari</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script>
+    function goBack() {
+        if (document.referrer && document.referrer !== "") {
+            window.history.back();
+        } else {
+            window.location.href = 'index.html';
+        }
+    }
+    
+    window.addEventListener('load', () => {
+        const loader = document.getElementById('loader');
+        if (loader) {
+            setTimeout(() => loader.classList.add('hide'), 500);
+        }
+    });
+</script>
+
+<style>
+    .legal-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+    
+    .legal-card {
+        background: var(--bg-card);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+    }
+    
+    .legal-header {
+        background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+        padding: 40px;
+        text-align: center;
+        color: white;
+    }
+    
+    .legal-header i {
+        font-size: 60px;
+        margin-bottom: 20px;
+    }
+    
+    .legal-header h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+    
+    .legal-header p {
+        opacity: 0.9;
+        font-size: 14px;
+    }
+    
+    .legal-content {
+        padding: 40px;
+    }
+    
+    .legal-section {
+        margin-bottom: 35px;
+        padding-bottom: 25px;
+        border-bottom: 1px solid var(--border);
+    }
+    
+    .legal-section:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    
+    .legal-section h2 {
+        font-size: 22px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .legal-section h2 i {
+        font-size: 20px;
+    }
+    
+    .legal-section p {
+        line-height: 1.8;
+        color: var(--text-secondary);
+        margin-bottom: 15px;
+    }
+    
+    .legal-section ul {
+        list-style: none;
+        padding-left: 0;
+    }
+    
+    .legal-section ul li {
+        padding: 8px 0;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .legal-section ul li i {
+        width: 25px;
+        color: var(--accent);
+    }
+    
+    .contact-info {
+        background: var(--bg-primary);
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 15px;
+    }
+    
+    .contact-info p {
+        margin-bottom: 10px;
+    }
+    
+    .contact-info a {
+        color: var(--accent);
+        text-decoration: none;
+    }
+    
+    .contact-info a:hover {
+        text-decoration: underline;
+    }
+    
+    .back-button-wrapper {
+        margin-bottom: 20px;
+    }
+    
+    .back-button {
+        background: var(--accent);
+        border: none;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+    }
+    
+    .back-button:hover {
+        background: var(--accent-hover);
+        transform: translateX(-5px);
+    }
+    
+    @media (max-width: 768px) {
+        .legal-header {
+            padding: 30px 20px;
+        }
+        .legal-header h1 {
+            font-size: 24px;
+        }
+        .legal-content {
+            padding: 25px;
+        }
+        .legal-section h2 {
+            font-size: 18px;
+        }
+    }
+</style>
+</body>
+</html>

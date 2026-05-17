@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RGVGMFF2GY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-RGVGMFF2GY');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sport Energy | Ro'yxatdan o'tish</title>
+    <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<div id="loadingOverlay"><div class="spinner"></div><div class="spinner-text">Yuklanmoqda...</div></div>
+
+<div class="login-container">
+    <form class="register-form" id="registerForm">
+        <a href="index.html" class="back-to-home">
+            <i class="fas fa-arrow-left"></i> Bosh sahifaga qaytish
+        </a>
+        
+        <div class="login-logo">
+            <i class="fas fa-bolt"></i>
+            <span>SPORT ENERGY</span>
+        </div>
+        
+        <h2>Ro'yxatdan o'tish</h2>
+        <p>Ma'lumotlaringizni kiriting</p>
+        
+        <div id="successMessage" class="success-message" style="display: none;">
+            <i class="fas fa-check-circle"></i> Muvaffaqiyatli ro'yxatdan o'tdingiz!
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-user"></i>
+            <input type="text" id="reg-name" placeholder="To'liq ismingiz" required>
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-phone"></i>
+            <input type="tel" id="reg-phone" placeholder="+998 (__) ___-__-__" required>
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="reg-email" placeholder="Email manzil" required>
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="reg-password" placeholder="Parol yarating" required>
+        </div>
+        <div class="password-strength">
+            <div class="password-strength-bar" id="passwordStrengthBar"></div>
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-check-double"></i>
+            <input type="password" id="confirm-password" placeholder="Parolni tasdiqlang" required>
+        </div>
+        
+        <button type="submit" class="login-btn">RO'YXATDAN O'TISH</button>
+        
+        <div class="form-footer">
+            <span>Hisobingiz bormi? <a href="login.html">Kirish sahifasiga o'tish</a></span>
+        </div>
+    </form>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

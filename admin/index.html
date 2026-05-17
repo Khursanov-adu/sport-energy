@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPORT ENERGY - Admin Panel</title>
+    <link rel="stylesheet" href="https://unpkg.com/netlify-cms@^2.10.0/dist/cms.css" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .cms-logo {
+            background: #e31e24;
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+        .cms-logo h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .cms-logo p {
+            margin: 5px 0 0;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="cms-logo">
+        <h1>⚡ SPORT ENERGY</h1>
+        <p>Markaziy Osiyo arslonlari makoni</p>
+    </div>
+    <script src="https://unpkg.com/netlify-cms@^2.10.0/dist/netlify-cms.js"></script>
+    
+    <script>
+        // Netlify CMS ni sozlash
+        CMS.init({
+            config: {
+                backend: {
+                    name: 'git-gateway',
+                    branch: 'main'
+                },
+                media_folder: 'rasm/uploads',
+                public_folder: '/rasm/uploads',
+                collections: [
+                    {
+                        name: 'posts',
+                        label: 'Yangiliklar',
+                        folder: '_posts',
+                        create: true,
+                        slug: '{{year}}-{{month}}-{{day}}-{{slug}}',
+                        fields: [
+                            { name: 'title', label: 'Sarlavha', widget: 'string' },
+                            { name: 'date', label: 'Sana', widget: 'datetime' },
+                            { name: 'category', label: 'Kategoriya', widget: 'select', options: ['UFC', 'MMA', 'Boks', 'Intervyu', 'LIVE'] },
+                            { name: 'image', label: 'Rasm', widget: 'image', required: false },
+                            { name: 'videoUrl', label: 'Video URL', widget: 'string', required: false },
+                            { name: 'body', label: 'Matn', widget: 'markdown' }
+                        ]
+                    },
+                    {
+                        name: 'players',
+                        label: 'Bokschilar',
+                        folder: '_data/players',
+                        create: true,
+                        fields: [
+                            { name: 'name', label: 'Ismi', widget: 'string' },
+                            { name: 'team', label: 'Jamoa', widget: 'string' },
+                            { name: 'position', label: 'Pozitsiya', widget: 'string' },
+                            { name: 'stats', label: 'Statistika', widget: 'string' }
+                        ]
+                    },
+                    {
+                        name: 'matches',
+                        label: 'Janglar',
+                        folder: '_data/matches',
+                        create: true,
+                        fields: [
+                            { name: 'team1', label: '1-jangchi', widget: 'string' },
+                            { name: 'team2', label: '2-jangchi', widget: 'string' },
+                            { name: 'league', label: 'Turnir', widget: 'string' },
+                            { name: 'date', label: 'Sana', widget: 'date' }
+                        ]
+                    }
+                ]
+            }
+        });
+    </script>
+</body>
+</html>

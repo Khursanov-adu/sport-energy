@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Sahifa topilmadi | SPORT ENERGY</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .error-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: var(--bg-primary);
+            padding: 40px 20px;
+        }
+        .error-content {
+            max-width: 600px;
+        }
+        .error-code {
+            font-size: 120px;
+            font-weight: 900;
+            color: var(--accent);
+            text-shadow: 0 5px 30px rgba(227,30,36,0.3);
+            margin-bottom: 20px;
+        }
+        .error-title {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+        .error-text {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        .error-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .error-buttons a {
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+        }
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        .search-box-404 {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+        }
+        .search-box-404 input {
+            padding: 12px 20px;
+            width: 300px;
+            max-width: 80%;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            color: var(--text-primary);
+            outline: none;
+        }
+        .search-box-404 button {
+            padding: 12px 20px;
+            background: var(--accent);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+        }
+        @media (max-width: 480px) {
+            .error-code { font-size: 80px; }
+            .error-title { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container navbar">
+        <div class="logo">
+            <img src="rasm/logo.png" alt="SPORT ENERGY Logo" class="logo-img" onerror="this.src='https://placehold.co/35x35/e31e24/white?text=SE'">
+            SPORT ENERGY
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">BOSH SAHIFA</a></li>
+                <li><a href="news.html">YANGILIKLAR</a></li>
+                <li><a href="janglar.html">JANGLAR</a></li>
+                <li><a href="boks.html">BOKSCHILAR</a></li>
+                <li><a href="live.html">LIVE</a></li>
+            </ul>
+        </nav>
+        <div class="navbar-right">
+            <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+            <div class="burger" id="burger"><span></span><span></span><span></span></div>
+        </div>
+    </div>
+</header>
+
+<main class="error-page">
+    <div class="error-content">
+        <div class="error-code">404</div>
+        <h1 class="error-title">🔍 Sahifa topilmadi</h1>
+        <p class="error-text">Siz qidirayotgan sahifa ko'chirilgan, nomi o'zgartirilgan yoki vaqtincha mavjud emas.</p>
+        
+        <div class="error-buttons">
+            <a href="index.html" class="btn-primary"><i class="fas fa-home"></i> Bosh sahifa</a>
+            <a href="news.html" class="btn-secondary"><i class="fas fa-newspaper"></i> Yangiliklar</a>
+            <a href="javascript:history.back()" class="btn-secondary"><i class="fas fa-arrow-left"></i> Orqaga</a>
+        </div>
+        
+        <div class="search-box-404">
+            <p style="margin-bottom: 15px; color: var(--text-secondary);">Yoki qidirish:</p>
+            <form onsubmit="searchSite(event)">
+                <input type="text" id="search404" placeholder="Qidirish...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer class="main-footer">
+    <div class="container footer-content">
+        <div class="footer-info">
+            <div class="footer-logo">🤼‍♂️ SPORT ENERGY</div>
+            <p>O'zbekiston va Markaziy Osiyo sport olamidagi eng so'nggi yangiliklar.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script>
+    function searchSite(e) {
+        e.preventDefault();
+        const term = document.getElementById('search404').value;
+        if (term.trim()) {
+            window.location.href = 'news.html?search=' + encodeURIComponent(term);
+        }
+    }
+    
+    function toggleTheme() {
+        document.body.classList.toggle('light-mode');
+        localStorage.setItem('theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+    }
+    
+    if (localStorage.getItem('theme') === 'light') {
+        document.body.classList.add('light-mode');
+    }
+    
+    // Burger menu
+    const burger = document.getElementById('burger');
+    const nav = document.querySelector('nav');
+    if (burger && nav) {
+        burger.addEventListener('click', () => nav.classList.toggle('active'));
+    }
+</script>
+</body>
+</html>
