@@ -832,3 +832,27 @@ window.addComment = addComment;
 window.toggleTheme = toggleTheme;
 window.changeLanguage = changeLanguage;
 window.getYouTubeEmbedUrl = getYouTubeEmbedUrl;
+
+// ==================== YANGILIKLARNI KO'RSATISH (SIZ SO'RAGAN FUNKSIYA) ====================
+function displayNews(posts) {
+    const newsGrid = document.getElementById('newsGrid');
+    if (!newsGrid) return;
+    
+    newsGrid.innerHTML = '';
+    
+    posts.forEach(post => {
+        const videoHTML = post.mediaType === 'video' && post.mediaUrl ? `
+            <div class="video-container">
+                <iframe width="100%" height="315" src="${getYouTubeEmbedUrl(post.mediaUrl)}" frameborder="0" allowfullscreen></iframe>
+            </div>
+        ` : '';
+        
+        newsGrid.innerHTML += `
+            <div class="news-card" style="background: var(--bg-card); border-radius: 15px; padding: 20px; margin-bottom: 20px;">
+                <h3 style="color: var(--text-primary);">${escapeHtml(post.title)}</h3>
+                ${videoHTML}
+                <p style="color: var(--text-secondary);">${escapeHtml((post.content || '').substring(0, 200))}...</p>
+            </div>
+        `;
+    });
+}
