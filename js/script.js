@@ -1,49 +1,115 @@
 // ==================== SPORT ENERGY - PROFESSIONAL SCRIPT ====================
-// (main.js + common.js birlashtirilgan va tuzatilgan)
+// Admin panel bilan to'liq integratsiyalashgan versiya
 
 // ==================== KONSTANTALAR ====================
-const STORAGE_KEY = 'sport_posts';
-const CATEGORIES_KEY = 'sport_categories';
-const PLAYERS_KEY = 'sport_players';
-const MATCHES_KEY = 'sport_matches';
-const COMMENTS_KEY = 'sport_comments_';
-const POLL_KEY = 'sport_poll';
-const POLL_VOTED_KEY = 'poll_voted';
+const STORAGE_KEYS = {
+    POSTS:      'se_posts',
+    CATEGORIES: 'se_categories',
+    MATCHES:    'se_matches',
+    PLAYERS:    'se_players',
+    SETTINGS:   'se_settings',
+    MEDIA:      'se_media',
+    TICKER:     'se_ticker',
+    ADS:        'se_ads'
+};
 
-// ==================== DEFAULT MA'LUMOTLAR ====================
-const DEFAULT_POSTS = [
-    { id: 1, title: "THRILLING FIGHTS", category: "FIGHT", content: "Markaziy Osiyodagi eng qizg'in janglar...", mediaUrl: "rasm/bgg.png", mediaType: "image", date: new Date().toISOString(), views: 12500 },
-    { id: 2, title: "All videos in one place", category: "VIDEO", content: "Barcha videolarni bir joyda ko'ring...", mediaUrl: "rasm/video.png", mediaType: "image", date: new Date().toISOString(), views: 8200 },
-    { id: 3, title: "EXCLUSIVE INTERVIEWS", category: "Intervyu", content: "Sport yulduzlari bilan eksklyuziv intervyular...", mediaUrl: "rasm/interyu.png", mediaType: "image", date: new Date().toISOString(), views: 5400 },
-    { id: 4, title: "WORLD CHAMPIONSHIP: LIVE", category: "LIVE", content: "Jahon chempionatini jonli kuzating...", mediaUrl: "rasm/live.png", mediaType: "image", date: new Date().toISOString(), views: 45100 }
-];
+// ==================== ADMIN PANEL MA'LUMOTLARINI O'QISH ====================
+function getPosts() {
+    let posts = localStorage.getItem(STORAGE_KEYS.POSTS);
+    if (posts) {
+        try {
+            return JSON.parse(posts);
+        } catch(e) {
+            return [];
+        }
+    }
+    return [];
+}
 
-const DEFAULT_PLAYERS = [
-    { id: 1, name: "Bahodir Jalolov", team: "O'zbekiston", position: "Super og'ir vazn", stats: "12-0", image: "rasm/jalolov.jpg" },
-    { id: 2, name: "Hasanboy Do'stmatov", team: "O'zbekiston", position: "Eng engil vazn", stats: "8-1", image: "rasm/dostmatov.jpg" },
-    { id: 3, name: "Murodjon Ahmadaliyev", team: "O'zbekiston", position: "Super yengil vazn", stats: "11-0", image: "rasm/ahmadaliyev.jpg" },
-    { id: 4, name: "Rustam Tulaganov", team: "O'zbekiston", position: "Og'ir vazn", stats: "9-2", image: "rasm/tulaganov.jpg" },
-    { id: 5, name: "Isroil Madrimov", team: "O'zbekiston", position: "Yarim o'rta vazn", stats: "10-0", image: "rasm/madrimov.jpg" }
-];
+function getCategories() {
+    let cats = localStorage.getItem(STORAGE_KEYS.CATEGORIES);
+    if (cats) {
+        try {
+            return JSON.parse(cats);
+        } catch(e) {
+            return ['UFC', 'MMA', 'Boks', 'Kurash', 'Intervyu'];
+        }
+    }
+    return ['UFC', 'MMA', 'Boks', 'Kurash', 'Intervyu'];
+}
 
-const DEFAULT_MATCHES = [
-    { id: 1, team1: "Bahodir Jalolov", team2: "Anthony Joshua", league: "WBC Championship", date: "2026-06-15", time: "22:00" },
-    { id: 2, team1: "Islam Makhachev", team2: "Arman Tsarukyan", league: "UFC Lightweight", date: "2026-07-20", time: "04:00" },
-    { id: 3, team1: "Murodjon Ahmadaliyev", team2: "Stephen Fulton", league: "WBA Super", date: "2026-08-10", time: "23:00" },
-    { id: 4, team1: "Hasanboy Do'stmatov", team2: "Sunan Agung", league: "AIBA Pro", date: "2026-09-05", time: "21:00" }
-];
+function getMatches() {
+    let matches = localStorage.getItem(STORAGE_KEYS.MATCHES);
+    return matches ? JSON.parse(matches) : [];
+}
 
-const DEFAULT_CATEGORIES = ['FIGHT', 'VIDEO', 'Intervyu', 'LIVE', 'UFC', 'MMA', 'Boks'];
+function getPlayers() {
+    let players = localStorage.getItem(STORAGE_KEYS.PLAYERS);
+    return players ? JSON.parse(players) : [];
+}
+
+function getSettings() {
+    let settings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+    if (settings) {
+        try {
+            return JSON.parse(settings);
+        } catch(e) {
+            return { siteName: 'SPORT ENERGY', siteDescription: "O'zbekiston va Markaziy Osiyo sport olamidagi eng so'nggi yangiliklar" };
+        }
+    }
+    return { siteName: 'SPORT ENERGY', siteDescription: "O'zbekiston va Markaziy Osiyo sport olamidagi eng so'nggi yangiliklar" };
+}
+
+function getTickerItems() {
+    let ticker = localStorage.getItem(STORAGE_KEYS.TICKER);
+    return ticker ? JSON.parse(ticker) : [];
+}
+
+function getAds() {
+    let ads = localStorage.getItem(STORAGE_KEYS.ADS);
+    return ads ? JSON.parse(ads).filter(ad => ad.active !== false) : [];
+}
+
+// ==================== TICKER ====================
+function loadTicker() {
+    const tickerEl = document.getElementById('topTicker');
+    const tickerText = document.getElementById('tickerText');
+    if (!tickerEl && !tickerText) return;
+    
+    const items = getTickerItems();
+    if (items.length > 0) {
+        const text = items.join(' ⚡ ');
+        if (tickerText) tickerText.textContent = text;
+        if (tickerEl) {
+            tickerEl.style.display = 'flex';
+            const marquee = tickerEl.querySelector('.ticker-marquee');
+            if (marquee) marquee.textContent = text;
+        }
+    }
+}
+
+// ==================== BANNERLAR ====================
+function loadBanners() {
+    const ads = getAds();
+    const sideBanners = document.querySelectorAll('.ad-sidebar, .ad-banner');
+    
+    ads.forEach((ad, index) => {
+        if (ad.type === 'image' && ad.imageUrl && sideBanners[index]) {
+            sideBanners[index].innerHTML = `<a href="${ad.link || '#'}" target="_blank"><img src="${ad.imageUrl}" alt="${ad.name}" style="width:100%; border-radius:12px;"></a>`;
+            sideBanners[index].style.display = 'block';
+        }
+    });
+}
 
 // ==================== YORDAMCHI FUNKSIYALAR ====================
 function escapeHtml(str) {
     if (!str) return '';
-    return str.replace(/[&<>]/g, function(m) {
-        if (m === '&') return '&amp;';
-        if (m === '<') return '&lt;';
-        if (m === '>') return '&gt;';
-        return m;
-    });
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#x27;');
 }
 
 function formatDate(dateString) {
@@ -55,39 +121,31 @@ function formatDate(dateString) {
     if (diff === 0) return 'Bugun';
     if (diff === 1) return 'Kecha';
     if (diff < 7) return `${diff} kun oldin`;
-    return date.toLocaleDateString('uz-UZ');
+    return date.toLocaleDateString('uz-UZ', { day:'2-digit', month:'short', year:'numeric' });
 }
 
-function fixMediaUrl(url) {
+function fixMediaUrl(url, type = 'image') {
     if (!url) return 'https://placehold.co/800x500/e31e24/white?text=Sport+News';
-    if (url.startsWith('http') || url.startsWith('data:')) return url;
+    if (url.startsWith('http') || url.startsWith('data:') || url.includes('youtube.com/embed')) return url;
     return url;
 }
 
+function getYouTubeEmbedUrl(url) {
+    if (!url) return '';
+    if (url.includes('youtube.com/embed/')) return url;
+    let id = '';
+    if (url.includes('v=')) id = url.split('v=')[1].split('&')[0];
+    else if (url.includes('youtu.be/')) id = url.split('youtu.be/')[1].split('?')[0];
+    return id ? 'https://www.youtube.com/embed/' + id : url;
+}
+
 // ==================== POSTLAR ====================
-function getPosts() {
-    let posts = localStorage.getItem(STORAGE_KEY);
-    if (posts) {
-        try {
-            return JSON.parse(posts);
-        } catch(e) {
-            return [...DEFAULT_POSTS];
-        }
-    }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_POSTS));
-    return [...DEFAULT_POSTS];
-}
-
-function savePosts(posts) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
-}
-
 function incrementViews(postId) {
     let posts = getPosts();
     const index = posts.findIndex(p => p.id == postId);
     if (index !== -1) {
         posts[index].views = (posts[index].views || 0) + 1;
-        savePosts(posts);
+        localStorage.setItem(STORAGE_KEYS.POSTS, JSON.stringify(posts));
     }
 }
 
@@ -99,49 +157,9 @@ function markAsRead(postId) {
     }
 }
 
-// ==================== BOKSCHILAR ====================
-function getPlayers() {
-    let players = localStorage.getItem(PLAYERS_KEY);
-    if (players) {
-        try {
-            return JSON.parse(players);
-        } catch(e) {
-            return [...DEFAULT_PLAYERS];
-        }
-    }
-    localStorage.setItem(PLAYERS_KEY, JSON.stringify(DEFAULT_PLAYERS));
-    return [...DEFAULT_PLAYERS];
-}
-
-// ==================== JANGLAR ====================
-function getMatches() {
-    let matches = localStorage.getItem(MATCHES_KEY);
-    if (matches) {
-        try {
-            return JSON.parse(matches);
-        } catch(e) {
-            return [...DEFAULT_MATCHES];
-        }
-    }
-    localStorage.setItem(MATCHES_KEY, JSON.stringify(DEFAULT_MATCHES));
-    return [...DEFAULT_MATCHES];
-}
-
-// ==================== KATEGORIYALAR ====================
-function getCategories() {
-    let cats = localStorage.getItem(CATEGORIES_KEY);
-    if (cats) {
-        try {
-            return JSON.parse(cats);
-        } catch(e) {
-            return [...DEFAULT_CATEGORIES];
-        }
-    }
-    localStorage.setItem(CATEGORIES_KEY, JSON.stringify(DEFAULT_CATEGORIES));
-    return [...DEFAULT_CATEGORIES];
-}
-
 // ==================== KOMMENTARIYLAR ====================
+const COMMENTS_KEY = 'post_comments_';
+
 function getComments(postId) {
     let comments = localStorage.getItem(COMMENTS_KEY + postId);
     return comments ? JSON.parse(comments) : [];
@@ -167,31 +185,33 @@ function addComment() {
         id: Date.now(),
         name: name,
         text: text,
-        date: new Date().toISOString()
+        date: new Date().toISOString(),
+        status: 'pending'
     });
     
     saveComments(postId, comments);
     displayComments();
     document.getElementById('commentText').value = '';
-    showToast('Sharh qo\'shildi!', 'success');
+    showToast('Sharh qo\'shildi! Admin tasdiqlaydi.', 'success');
 }
 
 function displayComments() {
     const urlParams = new URLSearchParams(window.location.search);
     const postId = urlParams.get('id');
     const comments = getComments(postId);
+    const approvedComments = comments.filter(c => c.status === 'approved');
     const container = document.getElementById('commentsList');
     const countSpan = document.getElementById('commentCount');
     
     if (!container) return;
-    if (countSpan) countSpan.textContent = comments.length;
+    if (countSpan) countSpan.textContent = approvedComments.length;
     
-    if (comments.length === 0) {
+    if (approvedComments.length === 0) {
         container.innerHTML = '<div class="empty-state">💬 Hozircha sharh yo\'q. Birinchi bo\'ling!</div>';
         return;
     }
     
-    container.innerHTML = comments.map(comment => `
+    container.innerHTML = approvedComments.map(comment => `
         <div class="comment-item" style="background: var(--bg-card); padding: 15px; border-radius: 12px; margin-bottom: 15px;">
             <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
                 <strong>${escapeHtml(comment.name)}</strong>
@@ -203,11 +223,14 @@ function displayComments() {
 }
 
 // ==================== POLL ====================
+const POLL_KEY = 'se_poll';
+const POLL_VOTED_KEY = 'poll_voted';
+
 function loadPoll() {
     const pollContainer = document.querySelector('.poll-card');
     if (!pollContainer) return;
     
-    let pollData = JSON.parse(localStorage.getItem(POLL_KEY) || '{"question":"2026 yilning eng yaxshi bokschisi kim?","options":["Jalolov","Makhachev","Tsarukyan"],"votes":[0,0,0]}');
+    let pollData = JSON.parse(localStorage.getItem(POLL_KEY) || '{"question":"2026 yilning eng yaxshi sportchisi kim?","options":["Bahodir Jalolov","Hasanboy Do\'stmatov","Murodjon Ahmadaliyev"],"votes":[0,0,0]}');
     const totalVotes = pollData.votes.reduce((a,b) => a + b, 0);
     
     const questionEl = document.getElementById('pollQuestion');
@@ -231,7 +254,7 @@ function loadPoll() {
 }
 
 function vote(optionIndex) {
-    let pollData = JSON.parse(localStorage.getItem(POLL_KEY) || '{"question":"2026 yilning eng yaxshi bokschisi kim?","options":["Jalolov","Makhachev","Tsarukyan"],"votes":[0,0,0]}');
+    let pollData = JSON.parse(localStorage.getItem(POLL_KEY) || '{"question":"2026 yilning eng yaxshi sportchisi kim?","options":["Bahodir Jalolov","Hasanboy Do\'stmatov","Murodjon Ahmadaliyev"],"votes":[0,0,0]}');
     
     if (localStorage.getItem(POLL_VOTED_KEY)) {
         showToast('Siz allaqachon ovoz bergansiz!', 'warning');
@@ -250,10 +273,7 @@ function vote(optionIndex) {
 const weatherCities = {
     'Toshkent': { lat: 41.2995, lon: 69.2401 }, 'Samarqand': { lat: 39.6542, lon: 66.9597 },
     'Buxoro': { lat: 39.7747, lon: 64.4286 }, 'Andijon': { lat: 40.7821, lon: 72.3442 },
-    'Namangan': { lat: 40.9983, lon: 71.6726 }, 'Fargona': { lat: 40.3842, lon: 71.7843 },
-    'Qarshi': { lat: 38.8606, lon: 65.7891 }, 'Termiz': { lat: 37.2242, lon: 67.2783 },
-    'Navoiy': { lat: 40.0844, lon: 65.3792 }, 'Jizzax': { lat: 40.1158, lon: 67.8422 },
-    'Nukus': { lat: 42.4533, lon: 59.6164 }, 'Urganch': { lat: 41.5500, lon: 60.6333 }
+    'Namangan': { lat: 40.9983, lon: 71.6726 }, 'Farg\'ona': { lat: 40.3842, lon: 71.7843 }
 };
 
 async function getWeather() {
@@ -306,9 +326,35 @@ function loadTheme() {
 
 // ==================== TIL ====================
 const translations = {
-    uz: { nav_home: "INTERVYULAR", nav_news: "YANGILIKLAR", nav_fights: "JANGLAR", nav_boxers: "BOKSCHILAR", nav_LIVE: "JONLI EFIR", nav_login: "Kirish", hero_title: "SPORT ENERGY", hero_desc: "MARKAZIY OSIYO ARSLONLARI MAKONI", btn_news: "SO'NGI YANGILIKLAR", btn_fights: "JANGLARNI TOMOSHA QILING", badge_fight: "JANG", badge_video: "VIDEO", badge_interview: "INTERVYU", badge_live: "JONLI", views_text: "ko'rish", time_3h: "3 soat oldin", time_5h: "5 soat oldin", time_1d: "1 kun oldin", now_text: "Hozir", footer_desc: "O'zbekiston va Markaziy Osiyo sport olamidagi eng so'nggi yangiliklar va eksklyuziv janglar portali.", footer_social: "BIZNI KUZATING" },
-    ru: { nav_home: "ИНТЕРВЬЮ", nav_news: "НОВОСТИ", nav_fights: "БОИ", nav_boxers: "БОКСЁРЫ", nav_LIVE: "ПРЯМОЙ ЭФИР", nav_login: "Войти", hero_title: "SPORT ENERGY", hero_desc: "ДОМ ЦЕНТРАЛЬНОАЗИАТСКИХ ЛЬВОВ", btn_news: "ПОСЛЕДНИЕ НОВОСТИ", btn_fights: "СМОТРЕТЬ БОИ", badge_fight: "БОЙ", badge_video: "ВИДЕО", badge_interview: "ИНТЕРВЬЮ", badge_live: "ПРЯМОЙ ЭФИР", views_text: "просмотров", time_3h: "3 часа назад", time_5h: "5 часов назад", time_1d: "1 день назад", now_text: "Сейчас", footer_desc: "Портал последних новостей и эксклюзивных боев спортивного мира Узбекистана и Центральной Азии.", footer_social: "ПОДПИШИТЕСЬ" },
-    en: { nav_home: "INTERVIEWS", nav_news: "NEWS", nav_fights: "FIGHTS", nav_boxers: "BOXERS", nav_LIVE: "LIVE", nav_login: "Login", hero_title: "SPORT ENERGY", hero_desc: "HOME OF CENTRAL ASIAN LIONS", btn_news: "LATEST NEWS", btn_fights: "WATCH FIGHTS", badge_fight: "FIGHT", badge_video: "VIDEO", badge_interview: "INTERVIEW", badge_live: "LIVE", views_text: "views", time_3h: "3h ago", time_5h: "5h ago", time_1d: "1 day ago", now_text: "Now", footer_desc: "The latest news and exclusive fights from Uzbekistan and Central Asian sports world.", footer_social: "FOLLOW US" }
+    uz: {
+        nav_home: "INTERVYULAR", nav_news: "YANGILIKLAR", nav_fights: "JANGLAR",
+        nav_boxers: "BOKSCHILAR", nav_LIVE: "JONLI EFIR", nav_login: "Kirish",
+        hero_title: "SPORT ENERGY", hero_desc: "MARKAZIY OSIYO ARSLONLARI MAKONI",
+        btn_news: "SO'NGI YANGILIKLAR", btn_fights: "JANGLARNI TOMOSHA QILING",
+        badge_fight: "JANG", badge_video: "VIDEO", badge_interview: "INTERVYU",
+        badge_live: "JONLI", views_text: "ko'rish", footer_desc: "O'zbekiston va Markaziy Osiyo sport olamidagi eng so'nggi yangiliklar va eksklyuziv janglar portali.",
+        footer_social: "BIZNI KUZATING"
+    },
+    ru: {
+        nav_home: "ИНТЕРВЬЮ", nav_news: "НОВОСТИ", nav_fights: "БОИ",
+        nav_boxers: "БОКСЁРЫ", nav_LIVE: "ПРЯМОЙ ЭФИР", nav_login: "Войти",
+        hero_title: "SPORT ENERGY", hero_desc: "ДОМ ЦЕНТРАЛЬНОАЗИАТСКИХ ЛЬВОВ",
+        btn_news: "ПОСЛЕДНИЕ НОВОСТИ", btn_fights: "СМОТРЕТЬ БОИ",
+        badge_fight: "БОЙ", badge_video: "ВИДЕО", badge_interview: "ИНТЕРВЬЮ",
+        badge_live: "ПРЯМОЙ ЭФИР", views_text: "просмотров",
+        footer_desc: "Портал последних новостей и эксклюзивных боев спортивного мира Узбекистана и Центральной Азии.",
+        footer_social: "ПОДПИШИТЕСЬ"
+    },
+    en: {
+        nav_home: "INTERVIEWS", nav_news: "NEWS", nav_fights: "FIGHTS",
+        nav_boxers: "BOXERS", nav_LIVE: "LIVE", nav_login: "Login",
+        hero_title: "SPORT ENERGY", hero_desc: "HOME OF CENTRAL ASIAN LIONS",
+        btn_news: "LATEST NEWS", btn_fights: "WATCH FIGHTS",
+        badge_fight: "FIGHT", badge_video: "VIDEO", badge_interview: "INTERVIEW",
+        badge_live: "LIVE", views_text: "views",
+        footer_desc: "The latest news and exclusive fights from Uzbekistan and Central Asian sports world.",
+        footer_social: "FOLLOW US"
+    }
 };
 
 let currentLang = localStorage.getItem('language') || 'uz';
@@ -360,12 +406,6 @@ function acceptCookies() {
     showToast('Cookie sozlamalari saqlandi');
 }
 
-function declineCookies() {
-    localStorage.setItem('cookieConsent', 'declined');
-    const consentDiv = document.getElementById('cookieConsent');
-    if (consentDiv) consentDiv.style.display = 'none';
-}
-
 function initCookieConsent() {
     const consent = localStorage.getItem('cookieConsent');
     const consentDiv = document.getElementById('cookieConsent');
@@ -403,9 +443,7 @@ function initBurgerMenu() {
 // ==================== LOADER ====================
 function initLoader() {
     const loader = document.getElementById('loader');
-    const loadingOverlay = document.getElementById('loadingOverlay');
     if (loader) setTimeout(() => loader.classList.add('hide'), 800);
-    if (loadingOverlay) setTimeout(() => loadingOverlay.style.display = 'none', 800);
 }
 
 // ==================== SHARE ====================
@@ -445,48 +483,41 @@ function initNewsletter() {
     });
 }
 
-// ==================== SAHIFA YUKLANGANDA ====================
-document.addEventListener('DOMContentLoaded', () => {
-    loadTheme();
-    loadLanguage();
-    initBurgerMenu();
-    initBackToTop();
-    initLoader();
-    initWeather();
-    initCookieConsent();
-    initNewsletter();
-    
-    // Trend va poll (agar mavjud bo'lsa)
-    if (document.getElementById('trendingList')) loadTrendingPosts();
-    if (document.querySelector('.poll-card')) loadPoll();
-    if (document.getElementById('homeCardGrid')) renderHomePosts();
-    if (document.getElementById('newsGrid')) loadNewsPage();
-    if (document.getElementById('boxersGrid')) loadBoxersPage();
-    if (document.getElementById('fightsGrid')) loadFightsPage();
-    if (document.getElementById('interviewsGrid')) loadInterviewsPage();
-    if (document.getElementById('upcomingFights')) loadLivePage();
-    if (window.location.pathname.includes('post.html')) displayComments();
-});
-
 // ==================== BOSH SAHIFA ====================
 function renderHomePosts() {
     const cardGrid = document.getElementById('homeCardGrid');
     if (!cardGrid) return;
     const posts = getPosts();
     const latestPosts = [...posts].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 4);
-    cardGrid.innerHTML = latestPosts.map(post => `
-        <a href="post.html?id=${post.id}" class="card" style="text-decoration: none; color: inherit;">
-            <div class="card-img-container">
-                <div class="card-img" style="background-image: url('${fixMediaUrl(post.mediaUrl)}'); height: 200px; background-size: cover;"></div>
-                <span class="badge ${post.category === 'LIVE' ? 'red' : post.category === 'VIDEO' ? 'green' : 'blue'}">${post.category || 'YANGILIK'}</span>
-            </div>
-            <div class="card-body">
-                <h3>${escapeHtml(post.title)}</h3>
-                <p>${escapeHtml((post.content || '').substring(0, 100))}...</p>
-                <p><span>${formatDate(post.date)}</span> | ${post.views || 0} ko'rish</p>
-            </div>
-        </a>
-    `).join('');
+    
+    if (latestPosts.length === 0) {
+        cardGrid.innerHTML = '<div class="empty-state">📭 Hozircha postlar yo\'q</div>';
+        return;
+    }
+    
+    cardGrid.innerHTML = latestPosts.map(post => {
+        let badgeClass = 'blue';
+        if (post.category === 'LIVE') badgeClass = 'red';
+        else if (post.category === 'VIDEO') badgeClass = 'green';
+        
+        const mediaHtml = post.mediaType === 'video' && post.mediaUrl ? 
+            `<iframe src="${getYouTubeEmbedUrl(post.mediaUrl)}" style="width:100%; height:200px; border:none;"></iframe>` :
+            `<div class="card-img" style="background-image: url('${fixMediaUrl(post.mediaUrl)}'); height: 200px; background-size: cover;"></div>`;
+        
+        return `
+            <a href="post.html?id=${post.id}" class="card" style="text-decoration: none; color: inherit;">
+                <div class="card-img-container">
+                    ${mediaHtml}
+                    <span class="badge ${badgeClass}">${escapeHtml(post.category) || 'YANGILIK'}</span>
+                </div>
+                <div class="card-body">
+                    <h3>${escapeHtml(post.title)}</h3>
+                    <p>${escapeHtml((post.content || '').substring(0, 100))}...</p>
+                    <p><span>${formatDate(post.date)}</span> | ${post.views || 0} ko'rish</p>
+                </div>
+            </a>
+        `;
+    }).join('');
 }
 
 function loadTrendingPosts() {
@@ -494,6 +525,12 @@ function loadTrendingPosts() {
     if (!container) return;
     const posts = getPosts();
     const trending = [...posts].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 5);
+    
+    if (trending.length === 0) {
+        container.innerHTML = '<div class="empty-state">📊 Hozircha trend postlar yo\'q</div>';
+        return;
+    }
+    
     container.innerHTML = trending.map((post, i) => `
         <a href="post.html?id=${post.id}" class="trending-item" style="display: flex; gap: 15px; padding: 12px; background: var(--bg-card); border-radius: 12px; margin-bottom: 10px; text-decoration: none; color: inherit;">
             <div class="trending-rank" style="color: var(--accent); font-weight: bold; font-size: 24px;">${i+1}</div>
@@ -536,7 +573,9 @@ function loadNewsPage() {
         
         container.innerHTML = filtered.map(post => `
             <div class="news-card" onclick="window.location.href='post.html?id=${post.id}'" style="background: var(--bg-card); border-radius: 15px; overflow: hidden; margin-bottom: 20px; cursor: pointer;">
-                <div style="height: 200px; background: url('${fixMediaUrl(post.mediaUrl)}') center/cover;"></div>
+                ${post.mediaType === 'video' && post.mediaUrl ? 
+                    `<div style="height: 200px;"><iframe src="${getYouTubeEmbedUrl(post.mediaUrl)}" style="width:100%; height:200px; border:none;"></iframe></div>` :
+                    `<div style="height: 200px; background: url('${fixMediaUrl(post.mediaUrl)}') center/cover;"></div>`}
                 <div style="padding: 20px;">
                     <span style="color: var(--accent); font-size: 12px;">${post.category || 'Yangilik'}</span>
                     <h3>${escapeHtml(post.title)}</h3>
@@ -574,11 +613,12 @@ function loadBoxersPage() {
                     <i class="fas fa-user-ninja" style="font-size: 50px; color: white;"></i>
                 </div>
                 <h3>${escapeHtml(player.name)}</h3>
-                <p style="color: var(--text-secondary);">${player.team || 'Mustaqil'} | ${player.position || 'Bokschi'}</p>
+                <p style="color: var(--text-secondary);">${escapeHtml(player.team) || 'Mustaqil'} | ${escapeHtml(player.position) || 'Bokschi'}</p>
+                ${player.stats ? `
                 <div style="display: flex; justify-content: center; gap: 20px; margin-top: 15px;">
-                    <div><span style="font-size: 24px; font-weight: bold; color: #10b981;">${player.stats?.split('-')[0] || '0'}</span><br><small>G'ALABA</small></div>
-                    <div><span style="font-size: 24px; font-weight: bold; color: #ef4444;">${player.stats?.split('-')[1] || '0'}</span><br><small>MAG'LUBIYAT</small></div>
-                </div>
+                    <div><span style="font-size: 24px; font-weight: bold; color: #10b981;">${player.stats.split('-')[0] || '0'}</span><br><small>G'ALABA</small></div>
+                    <div><span style="font-size: 24px; font-weight: bold; color: #ef4444;">${player.stats.split('-')[1] || '0'}</span><br><small>MAG'LUBIYAT</small></div>
+                </div>` : ''}
             </div>
         `).join('');
     }
@@ -603,14 +643,15 @@ function loadFightsPage() {
         }
         container.innerHTML = filtered.map(fight => `
             <div class="fight-card" style="background: var(--bg-card); border-radius: 15px; padding: 20px; margin-bottom: 15px;">
-                <div style="text-align: center; margin-bottom: 10px;"><span style="background: var(--accent); padding: 3px 12px; border-radius: 20px; font-size: 12px;">${fight.league || 'Professional Boxing'}</span></div>
+                <div style="text-align: center; margin-bottom: 10px;"><span style="background: var(--accent); padding: 3px 12px; border-radius: 20px; font-size: 12px;">${escapeHtml(fight.league) || 'Professional Boxing'}</span></div>
                 <div style="display: flex; justify-content: space-between; align-items: center; text-align: center;">
                     <div style="flex: 1;"><strong style="font-size: 18px;">${escapeHtml(fight.team1)}</strong></div>
                     <div style="font-size: 24px; font-weight: bold; color: var(--accent);">VS</div>
                     <div style="flex: 1;"><strong style="font-size: 18px;">${escapeHtml(fight.team2)}</strong></div>
                 </div>
                 <div style="text-align: center; margin-top: 15px; color: var(--text-secondary);">
-                    <i class="far fa-calendar"></i> ${fight.date || 'Sana belgilanmagan'} ${fight.time ? fight.time : ''}
+                    <i class="far fa-calendar"></i> ${fight.date || 'Sana belgilanmagan'}
+                    ${fight.status ? ` &bull; <span class="match-status ${fight.status === 'live' ? 'status-live' : fight.status === 'finished' ? 'status-finished' : 'status-upcoming'}">${fight.status}</span>` : ''}
                 </div>
                 <button onclick="showToast('Eslatma qo\'yildi!')" style="display: block; width: 100%; margin-top: 15px; background: var(--accent); color: white; border: none; padding: 10px; border-radius: 10px; cursor: pointer;">⏰ Eslatma qo'yish</button>
             </div>
@@ -651,36 +692,143 @@ function loadInterviewsPage() {
 function loadLivePage() {
     const matches = getMatches();
     const container = document.getElementById('upcomingFights');
+    const liveMatches = matches.filter(m => m.status === 'live');
+    const upcomingMatches = matches.filter(m => m.status !== 'live' && m.status !== 'finished');
     
     if (matches.length === 0) {
         container.innerHTML = '<p>Hech qanday jang rejalashtirilmagan</p>';
         return;
     }
     
-    container.innerHTML = matches.map(fight => `
-        <div class="upcoming-card" style="background: var(--bg-card); border-radius: 15px; padding: 20px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
-            <div><strong>${escapeHtml(fight.team1)} vs ${escapeHtml(fight.team2)}</strong><br><small>${fight.league}</small></div>
-            <div>📅 ${fight.date || 'Sana noaniq'} ${fight.time || ''}</div>
-            <button onclick="showToast('Eslatma qo\'yildi!')" class="btn-primary" style="background: var(--accent); color: white; border: none; padding: 8px 20px; border-radius: 8px; cursor: pointer;">⏰ Eslatma</button>
-        </div>
-    `).join('');
+    let html = '';
+    
+    if (liveMatches.length > 0) {
+        html += '<h3 style="color: var(--accent);">🔴 JONLI EFIR</h3>';
+        html += liveMatches.map(fight => `
+            <div class="upcoming-card live-card" style="background: linear-gradient(135deg, var(--accent) 0%, #ff4757 100%); border-radius: 15px; padding: 20px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; color: white;">
+                <div><strong>${escapeHtml(fight.team1)} vs ${escapeHtml(fight.team2)}</strong><br><small>${fight.league}</small></div>
+                <div>🔴 LIVE NOW</div>
+                <button onclick="showToast('Jonli efirga ulanish...')" style="background: white; color: var(--accent); border: none; padding: 8px 20px; border-radius: 8px; cursor: pointer;">▶ TOMOSHA QILISH</button>
+            </div>
+        `).join('');
+    }
+    
+    if (upcomingMatches.length > 0) {
+        html += '<h3 style="margin-top: 20px;">📅 YAQIN ORADA</h3>';
+        html += upcomingMatches.map(fight => `
+            <div class="upcoming-card" style="background: var(--bg-card); border-radius: 15px; padding: 20px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <div><strong>${escapeHtml(fight.team1)} vs ${escapeHtml(fight.team2)}</strong><br><small>${fight.league}</small></div>
+                <div>📅 ${fight.date || 'Sana noaniq'}</div>
+                <button onclick="showToast('Eslatma qo\'yildi!')" class="btn-primary" style="background: var(--accent); color: white; border: none; padding: 8px 20px; border-radius: 8px; cursor: pointer;">⏰ Eslatma</button>
+            </div>
+        `).join('');
+    }
+    
+    container.innerHTML = html;
 }
 
-// ==================== POST SAHIFASI UCHUN ====================
+// ==================== POST SAHIFASI ====================
+function loadPostPage() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const postId = urlParams.get('id');
+    
+    if (!postId) {
+        window.location.href = 'index.html';
+        return;
+    }
+    
+    const posts = getPosts();
+    const post = posts.find(p => p.id == postId);
+    
+    if (!post) {
+        document.getElementById('postTitle').innerHTML = 'Post topilmadi';
+        return;
+    }
+    
+    incrementViews(postId);
+    markAsRead(postId);
+    
+    document.title = `${post.title} | SPORT ENERGY`;
+    document.getElementById('postTitle').innerHTML = escapeHtml(post.title);
+    document.getElementById('postCategory').innerHTML = `<span style="background: var(--accent); padding: 5px 15px; border-radius: 20px; font-size: 12px;">${escapeHtml(post.category)}</span>`;
+    document.getElementById('postDate').innerHTML = formatDate(post.date);
+    document.getElementById('postViews').innerHTML = `${post.views || 0} ko'rish`;
+    
+    let mediaHtml = '';
+    if (post.mediaType === 'video' && post.mediaUrl) {
+        mediaHtml = `<div class="post-media"><iframe src="${getYouTubeEmbedUrl(post.mediaUrl)}" frameborder="0" allowfullscreen style="width:100%; min-height:400px; border-radius:15px;"></iframe></div>`;
+    } else if (post.mediaUrl) {
+        mediaHtml = `<div class="post-media"><img src="${fixMediaUrl(post.mediaUrl)}" alt="${escapeHtml(post.title)}" style="width:100%; border-radius:15px;"></div>`;
+    }
+    document.getElementById('postMedia').innerHTML = mediaHtml;
+    document.getElementById('postContent').innerHTML = `<p>${escapeHtml(post.content).replace(/\n/g, '<br>')}</p>`;
+    
+    const settings = getSettings();
+    const metaDesc = post.seoDesc || post.content.substring(0, 160);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', metaDesc);
+    document.querySelector('meta[name="keywords"]')?.setAttribute('content', `${post.category}, ${post.title}, sport, yangiliklar`);
+    
+    displayComments();
+    
+    const relatedContainer = document.getElementById('relatedPosts');
+    if (relatedContainer) {
+        const related = posts.filter(p => p.id != postId && p.category === post.category).slice(0, 3);
+        if (related.length > 0) {
+            relatedContainer.innerHTML = related.map(p => `
+                <a href="post.html?id=${p.id}" class="related-card" style="background: var(--bg-card); border-radius: 12px; padding: 15px; text-decoration: none; color: inherit;">
+                    <h4>${escapeHtml(p.title)}</h4>
+                    <p style="font-size: 12px; color: var(--text-muted);">${formatDate(p.date)}</p>
+                </a>
+            `).join('');
+        } else {
+            relatedContainer.innerHTML = '<p>Boshqa postlar yo\'q</p>';
+        }
+    }
+}
+
+// ==================== SAHIFA YUKLANGANDA ====================
+document.addEventListener('DOMContentLoaded', () => {
+    loadTheme();
+    loadLanguage();
+    initBurgerMenu();
+    initBackToTop();
+    initLoader();
+    initWeather();
+    initCookieConsent();
+    initNewsletter();
+    loadTicker();
+    loadBanners();
+    
+    const path = window.location.pathname;
+    
+    if (path.includes('index.html') || path === '/' || path.endsWith('/')) {
+        if (document.getElementById('homeCardGrid')) renderHomePosts();
+        if (document.getElementById('trendingList')) loadTrendingPosts();
+        if (document.querySelector('.poll-card')) loadPoll();
+    }
+    
+    if (document.getElementById('newsGrid')) loadNewsPage();
+    if (document.getElementById('boxersGrid')) loadBoxersPage();
+    if (document.getElementById('fightsGrid')) loadFightsPage();
+    if (document.getElementById('interviewsGrid')) loadInterviewsPage();
+    if (document.getElementById('upcomingFights')) loadLivePage();
+    if (path.includes('post.html')) loadPostPage();
+});
+
+// ==================== GLOBAL FUNKSIYALAR ====================
 window.viewPost = function(id) {
-    incrementViews(id);
-    markAsRead(id);
     window.location.href = `post.html?id=${id}`;
 };
-
 window.incrementViews = incrementViews;
 window.markAsRead = markAsRead;
 window.escapeHtml = escapeHtml;
 window.showToast = showToast;
 window.acceptCookies = acceptCookies;
-window.declineCookies = declineCookies;
 window.shareOnTelegram = shareOnTelegram;
 window.shareOnWhatsApp = shareOnWhatsApp;
 window.copyLink = copyLink;
 window.vote = vote;
 window.addComment = addComment;
+window.toggleTheme = toggleTheme;
+window.changeLanguage = changeLanguage;
+window.getYouTubeEmbedUrl = getYouTubeEmbedUrl;
